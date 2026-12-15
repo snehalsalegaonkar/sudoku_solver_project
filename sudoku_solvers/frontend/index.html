@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Sudoku Solver — Java + Web Full-Stack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>DSA Sudoku Solver</h1>
+      <p class="subtitle">Java Backend Engine (Bitmasking + MRV Backtracking) &amp; Interactive Web Grid</p>
+    </header>
+
+    <section class="metrics">
+      <div class="metric"><span>Backtrack Steps</span><strong id="stepsVal">0</strong></div>
+      <div class="metric"><span>Solve Time</span><strong id="timeVal">0 µs</strong></div>
+      <div class="metric"><span>Empty Cells</span><strong id="emptyVal">51</strong></div>
+    </section>
+
+    <div class="workspace">
+      <div class="board-panel">
+        <div id="grid" class="sudoku-grid" role="grid" aria-label="9 by 9 Sudoku Board"></div>
+        <div id="statusBanner" class="status-banner">Load a sample puzzle or enter digits 1–9, then click Solve.</div>
+      </div>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="btn-grid">
+            <button id="solveBtn" class="btn primary">Solve Puzzle</button>
+            <button id="validateBtn" class="btn">Validate Board</button>
+            <button id="sampleBtn" class="btn">Load Sample</button>
+            <button id="clearBtn" class="btn danger">Clear Board</button>
+          </div>
+          <p class="hint">Click any cell and type <strong>1–9</strong> (or <strong>Backspace / 0</strong> to clear). Arrow keys move between cells.</p>
+        </div>
+
+        <div class="card">
+          <h2>DSA Techniques Used</h2>
+          <ul class="dsa-list">
+            <li><strong>Bitmasks (<code>rowMask</code>, <code>colMask</code>, <code>boxMask</code>):</strong> <code>O(1)</code> candidate check and state updates using bitwise operators.</li>
+            <li><strong>MRV Heuristic:</strong> Always branches on the empty cell with the fewest legal digits first.</li>
+            <li><strong>Dead-End Pruning:</strong> Immediately backtracks if any empty cell has zero valid candidates.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
